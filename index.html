@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アスリートのリカバリー戦略</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5E88A6',
+                        background: '#F5F5F7', // Apple風のオフホワイト
+                        card: '#FFFFFF',
+                        textMain: '#1D1D1F',
+                        textSub: '#86868B',
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Hiragino Kaku Gothic ProN"', '"Hiragino Sans"', 'Meiryo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* スクロールアニメーション用のスタイル */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.textMain');
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-900 bg-[#F5F5F7] min-h-screen">
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 px-6 sm:px-12 text-center overflow-hidden">
+        <div class="max-w-4xl mx-auto fade-in-up">
+            <h1 class="text-4xl sm:text-6xl font-bold tracking-tight mb-6 text-gray-900">
+                アスリートの<br class="sm:hidden" />リカバリー戦略
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-500 font-medium mb-10 max-w-2xl mx-auto leading-relaxed">
+                トレーニング量は、<span class="text-primary font-semibold">リカバリー量</span>によって支えられている。<br />
+                競技成績と選手生命を分ける回復のメソッド。
+            </p>
+            <div class="h-1 w-24 bg-primary mx-auto rounded-full opacity-50"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-6 sm:px-12 pb-32">
+        
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- 章 1: 長期的なリカバリー -->
+            <article class="bg-white rounded-[32px] p-8 shadow-sm hover:shadow-md transition-shadow duration-300 fade-in-up flex flex-col h-full">
+                <div class="w-14 h-14 rounded-2xl bg-[#5E88A6]/10 flex items-center justify-center mb-6 text-primary">
+                    <i data-lucide="apple" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-3 tracking-tight">長期的なリカバリー</h2>
+                <h3 class="text-sm font-semibold text-primary mb-4 uppercase tracking-wider">01. 栄養バランスの最適化</h3>
+                <p class="text-gray-500 mb-6 flex-grow leading-relaxed">
+                    現代人は「脂質」「糖質」過多で、「食物繊維」「タンパク質」が不足しがちです。これらを逆転させる意識が重要です。
+                </p>
+                <div class="bg-gray-50 rounded-2xl p-5">
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-red-400 mr-2 shrink-0"></i>
+                            <span class="text-gray-600">お菓子、菓子パン、揚げ物を控える</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">全粒穀物、野菜、果物、魚、肉、卵、大豆製品を意識して摂る</span>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 章 2: 短期的なリカバリー (糖質) -->
+            <article class="bg-white rounded-[32px] p-8 shadow-sm hover:shadow-md transition-shadow duration-300 fade-in-up flex flex-col h-full">
+                <div class="w-14 h-14 rounded-2xl bg-[#5E88A6]/10 flex items-center justify-center mb-6 text-primary">
+                    <i data-lucide="zap" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-3 tracking-tight">短期的な回復(糖質)</h2>
+                <h3 class="text-sm font-semibold text-primary mb-4 uppercase tracking-wider">02. エネルギーの迅速な補給</h3>
+                <p class="text-gray-500 mb-6 flex-grow leading-relaxed">
+                    運動直後は高GI食品で素早くグリコーゲンを回復。エネルギー枯渇を防ぎます。
+                </p>
+                <div class="bg-gray-50 rounded-2xl p-5">
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i data-lucide="clock" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">練習・試合直後、<strong class="text-gray-900">15分おき</strong>に糖質を摂取</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="scale" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">目安：<strong class="text-gray-900">体重1kgあたり0.4g</strong> (50kgなら20g)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="coffee" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">運動後のコーヒーも回復を促進（胃腸に注意）</span>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 章 3: 短期的なリカバリー (アミノ酸) -->
+            <article class="bg-white rounded-[32px] p-8 shadow-sm hover:shadow-md transition-shadow duration-300 fade-in-up flex flex-col h-full">
+                <div class="w-14 h-14 rounded-2xl bg-[#5E88A6]/10 flex items-center justify-center mb-6 text-primary">
+                    <i data-lucide="pill" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-3 tracking-tight">短期的な回復(アミノ酸)</h2>
+                <h3 class="text-sm font-semibold text-primary mb-4 uppercase tracking-wider">03. 筋肉痛の抑制と修復</h3>
+                <p class="text-gray-500 mb-6 flex-grow leading-relaxed">
+                    次の練習の質を下げる筋肉痛を、BCAA(アミノ酸)の摂取で防ぎます。
+                </p>
+                <div class="bg-gray-50 rounded-2xl p-5">
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i data-lucide="activity" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">日々のコンディション維持：<strong class="text-gray-900">1日5g</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="calendar" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">試合・高負荷練習の1週間前〜：<strong class="text-gray-900">1日10~15g</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">効果：筋肉痛・分解抑制、睡眠の質向上</span>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 章 4: 活性酸素について -->
+            <article class="bg-white rounded-[32px] p-8 shadow-sm hover:shadow-md transition-shadow duration-300 fade-in-up flex flex-col h-full">
+                <div class="w-14 h-14 rounded-2xl bg-[#5E88A6]/10 flex items-center justify-center mb-6 text-primary">
+                    <i data-lucide="flame" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-3 tracking-tight">活性酸素対策</h2>
+                <h3 class="text-sm font-semibold text-primary mb-4 uppercase tracking-wider">04. 疲労と老化の防止</h3>
+                <p class="text-gray-500 mb-6 flex-grow leading-relaxed">
+                    ストレスや紫外線等で発生する活性酸素はリカバリーを遅らせる最大の敵です。
+                </p>
+                <div class="bg-gray-50 rounded-2xl p-5">
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">野菜や果物を摂取（抗酸化物質）</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">最低6時間以上、できれば<strong class="text-gray-900">8時間以上</strong>の睡眠</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">タバコやアルコールを控え、紫外線対策をする</span>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 章 5: 物理的なケア -->
+            <article class="bg-white rounded-[32px] p-8 shadow-sm hover:shadow-md transition-shadow duration-300 fade-in-up flex flex-col h-full">
+                <div class="w-14 h-14 rounded-2xl bg-[#5E88A6]/10 flex items-center justify-center mb-6 text-primary">
+                    <i data-lucide="heart-pulse" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-3 tracking-tight">筋肉疲労と血流回復</h2>
+                <h3 class="text-sm font-semibold text-primary mb-4 uppercase tracking-wider">05. 効果的な物理ケア</h3>
+                <p class="text-gray-500 mb-6 flex-grow leading-relaxed">
+                    運動後のストレッチは疲労回復効果が認められていません。正しいアプローチを選択しましょう。
+                </p>
+                <div class="bg-gray-50 rounded-2xl p-5">
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i data-lucide="thumbs-up" class="w-5 h-5 text-primary mr-2 shrink-0"></i>
+                            <span class="text-gray-600">
+                                <strong class="text-gray-900">効果あり：</strong><br>マッサージ（最も有効）、低強度運動（30分程度）、水風呂、着圧タイツ
+                            </span>
+                        </li>
+                        <li class="flex items-start mt-2">
+                            <i data-lucide="thumbs-down" class="w-5 h-5 text-gray-400 mr-2 shrink-0"></i>
+                            <span class="text-gray-500">
+                                効果なし：<br>ストレッチ、酸素カプセル、電気療法
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 章 6: 睡眠について -->
+            <article class="bg-white rounded-[32px] p-8 shadow-sm hover:shadow-md transition-shadow duration-300 fade-in-up flex flex-col h-full lg:col-span-1 md:col-span-2">
+                <div class="w-14 h-14 rounded-2xl bg-[#5E88A6]/10 flex items-center justify-center mb-6 text-primary">
+                    <i data-lucide="moon" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-3 tracking-tight">最高の睡眠ルーティーン</h2>
+                <h3 class="text-sm font-semibold text-primary mb-4 uppercase tracking-wider">06. パフォーマンスの基盤</h3>
+                <p class="text-gray-500 mb-6 leading-relaxed">
+                    睡眠不足は認知能力や筋力の低下を招きます。以下のルーティーンで質を高めましょう。
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div class="bg-gray-50 rounded-xl p-3 flex items-center">
+                        <span class="w-6 h-6 rounded-full bg-[#5E88A6]/20 text-primary flex items-center justify-center text-xs font-bold mr-3 shrink-0">1</span>
+                        <span class="text-gray-700">起床後: 朝日を浴びる + 運動</span>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-3 flex items-center">
+                        <span class="w-6 h-6 rounded-full bg-[#5E88A6]/20 text-primary flex items-center justify-center text-xs font-bold mr-3 shrink-0">2</span>
+                        <span class="text-gray-700">朝食: タンパク質を摂る</span>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-3 flex items-center">
+                        <span class="w-6 h-6 rounded-full bg-[#5E88A6]/20 text-primary flex items-center justify-center text-xs font-bold mr-3 shrink-0">3</span>
+                        <span class="text-gray-700">昼食後: カフェイン終了</span>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-3 flex items-center">
+                        <span class="w-6 h-6 rounded-full bg-[#5E88A6]/20 text-primary flex items-center justify-center text-xs font-bold mr-3 shrink-0">4</span>
+                        <span class="text-gray-700">夕食前: 筋トレ</span>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-3 flex items-center">
+                        <span class="w-6 h-6 rounded-full bg-[#5E88A6]/20 text-primary flex items-center justify-center text-xs font-bold mr-3 shrink-0">5</span>
+                        <span class="text-gray-700">夕食: 寝る3時間前までに終える</span>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-3 flex items-center">
+                        <span class="w-6 h-6 rounded-full bg-[#5E88A6]/20 text-primary flex items-center justify-center text-xs font-bold mr-3 shrink-0">6</span>
+                        <span class="text-gray-700">入浴: 寝る1.5時間前</span>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-3 flex items-center sm:col-span-2">
+                        <span class="w-6 h-6 rounded-full bg-[#5E88A6]/20 text-primary flex items-center justify-center text-xs font-bold mr-3 shrink-0">7</span>
+                        <span class="text-gray-700">寝る前: スマホ断ち、室温20度・湿度50%、無音・暗所</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer / Summary -->
+    <footer class="bg-white border-t border-gray-200 py-12">
+        <div class="max-w-4xl mx-auto px-6 text-center fade-in-up">
+            <i data-lucide="award" class="w-10 h-10 text-primary mx-auto mb-4"></i>
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">リカバリーで差がつく</h2>
+            <p class="text-gray-500 leading-relaxed max-w-2xl mx-auto">
+                アスリートがトレーニングを頑張るのは当たり前です。<br class="hidden sm:block" />
+                いかにリカバリーできるかが、競技成績も選手生命も大きく左右します。<br />
+                ぜひ、日々の習慣に取り入れてみてください。
+            </p>
+        </div>
+    </footer>
+
+    <!-- スクリプト -->
+    <script>
+        // Lucideアイコンの初期化
+        lucide.createIcons();
+
+        // スクロールアニメーション (Intersection Observer)
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.fade-in-up');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
